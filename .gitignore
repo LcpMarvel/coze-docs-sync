@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+node_modules/
+
+# synced docs output / manifest (this repo ships the tool, not the docs)
+.coze-sync-manifest.json
+/coze-docs/
+/out/
