@@ -70,10 +70,11 @@ Run it directly, no skill registration needed:
 
 ```bash
 git clone https://github.com/LcpMarvel/coze-docs-sync.git
-node coze-docs-sync/scripts/sync.mjs --out ./coze-docs
+node coze-docs-sync/scripts/sync.mjs        # → ./coze-docs/
 ```
 
-Sync a different space:
+With no `--out`, it writes to a `coze-docs/` subdirectory under the current dir rather than
+scattering files into the project root. Sync a different space, or point somewhere else:
 
 ```bash
 node coze-docs-sync/scripts/sync.mjs --space guides --out ./coze-编程文档
@@ -84,7 +85,7 @@ node coze-docs-sync/scripts/sync.mjs --space guides --out ./coze-编程文档
 | Flag | Default | Meaning |
 | --- | --- | --- |
 | `--space <path>` | `cozespace` | Doc space — the `docs.coze.cn/<space>/...` URL segment |
-| `--out <dir>` | current working dir | Output root |
+| `--out <dir>` | `./coze-docs` | Output root — a subdir under the current working dir |
 | `--business-id <id>` | looked up from `--space` | Space id directly, for spaces not in the table below |
 | `--concurrency <n>` | `5` | Parallel body downloads |
 

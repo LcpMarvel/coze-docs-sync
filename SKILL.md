@@ -31,12 +31,17 @@ From the skill directory (paths below are relative to this skill dir):
 node scripts/sync.mjs --out <target-dir>
 ```
 
+If the user gives no specific output location, **don't pass `--out`** — the script defaults to a
+`coze-docs/` subdirectory under the current working dir, so the docs stay wrapped in one folder
+instead of scattering into the project root. Only pass `--out` when the user asks for a particular
+path.
+
 Common flags:
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
 | `--space <path>` | `cozespace` | Doc space, the `docs.coze.cn/<space>/...` URL segment |
-| `--out <dir>` | current working dir | Output root |
+| `--out <dir>` | `./coze-docs` | Output root (a subdir under the current working dir) |
 | `--business-id <id>` | looked up from `--space` | Space id directly (for spaces not in the table) |
 | `--concurrency <n>` | `5` | Parallel body downloads |
 

@@ -13,7 +13,7 @@
 //
 // 用法：
 //   node sync.mjs [--space cozespace] [--out <dir>] [--business-id <id>] [--concurrency 5]
-//   默认 space=cozespace，out=当前工作目录。
+//   默认 space=cozespace，out=./coze-docs（当前目录下的子目录）。
 
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -36,7 +36,8 @@ const SPACE_MAP = {
 };
 
 function parseArgs(argv) {
-  const a = { space: 'cozespace', out: process.cwd(), concurrency: 5, businessId: null };
+  // 默认输出到 ./coze-docs 子目录，避免把文档散落到当前目录根下。
+  const a = { space: 'cozespace', out: path.resolve(process.cwd(), 'coze-docs'), concurrency: 5, businessId: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--space') a.space = argv[++i];
